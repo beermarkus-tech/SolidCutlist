@@ -17,14 +17,15 @@ Read this first, then `docs/PWA_PLAN.md` and `CHANGELOG.md`.
 
 | Branch | Version label | State |
 |---|---|---|
-| `main` (tag `v1.0`) | v1.0 | **Live** (Etsy). Untouched. |
-| `work-in-progress` | v1.1 RC **build 40** (not live yet) | Corrected version of the live app (all audit fixes). Pushed to the WIP test Sheet. Owner tested: works well. |
+| `main` | **v1.1 (build 40)** | **Live** since 2026-11-30 (fast-forwarded from `work-in-progress`, commit `6d41ee7`). Pushed to the Etsy template Sheet. Old version: tag `v1.0`. |
+| `work-in-progress` | v1.1 (build 40) | Development branch for the Sheet version; equal to `main` at release. |
 | `PWA` | **SolidCutlist PWA v2.0 preview · build 42** (not live yet) | Progressive Web App, live as a preview on GitHub Pages. Active branch. |
 
 - Build numbers are shared: next PWA push that changes the app → build 43. The label is in
   `src/Frontend/index.html` (`id="app-build-label"`); also add a `CHANGELOG.md` entry.
-- `work-in-progress` commit `5fe5ca1` (build 40 backup fix) is not merged into `PWA` as a commit,
-  but the same code change is already in `PWA`.
+- `work-in-progress` commits `5fe5ca1` (build 40 backup fix) and `6d41ee7` (release label) are not
+  merged into `PWA`; the code fix is already in `PWA`, the label differs on purpose.
+- The session branch `ccr-f96d8a85-irkb7f` was deleted at the owner's request.
 
 ## 3. The PWA (branch `PWA`)
 
@@ -93,12 +94,18 @@ Read this first, then `docs/PWA_PLAN.md` and `CHANGELOG.md`.
    - Privacy policy + homepage link, then **publish** the OAuth consent screen (out of Testing).
    - Optional: custom domain (e.g. `app.solidhomesteadplans.com`), listing copy, update
      `SolidCutlist.md`.
-6. **Going live with v1.1** (merge `work-in-progress` → `main`): only when the owner says so.
+6. ~~Going live with v1.1~~: **done 2026-11-30.**
 7. Update `docs/PWA_PLAN.md`: mark Phase 3 tested, Phases 4 and 5.1 dropped.
 
 ## 5. Apps Script (Sheet version) deployment
 
 - WIP Sheet script ID: `1JqaNkcXPPnAWSzrGty_cAMBC06HR_c3kxRdAzq2AArIIzUAfBBIJpWHF` (in `.clasp.json`).
+- **Etsy template Sheet** script ID: `1VChWx-LL3iDF93Q4z_vg7BEK_I_NBv2Y8YgIQB1HOC-tiqN6hfNxId7v`
+  (project "SolidCutlist"). v1.1 pushed 2026-11-30, all 30 files verified. Buyers get a copy of
+  this Sheet, so a push only affects future buyers (no sales yet at that date).
+- Idea agreed in principle, not built: GitHub Actions workflow that runs `clasp push` with a
+  `CLASPRC_JSON` repository secret (owner runs `npx @google/clasp login` once on a computer),
+  so no hourly tokens are needed. Owner has not yet done the setup.
 - Pushing from a cloud session: Apps Script API `PUT https://script.googleapis.com/v1/projects/{id}/content`
   with an OAuth token (OAuth Playground, scope `https://www.googleapis.com/auth/script.projects`),
   saved by the owner through the secure credential form for host `script.googleapis.com`
