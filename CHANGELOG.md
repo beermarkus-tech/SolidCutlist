@@ -4,13 +4,13 @@
 
 | Branch / tag | What it is | Live? |
 |---|---|---|
-| `main`, tag `v1.0` | Etsy launch version | **Yes, live** |
-| `work-in-progress` | **v1.1 RC (build 40): corrected version of the live app.** New features and all audit fixes. Pushed to the WIP test Sheet only. | **No, not live yet** |
+| `main` | **v1.1 (build 40)**: current Etsy version. Previous: tag `v1.0` (Etsy launch version). | **Yes, live** |
+| `work-in-progress` | Development branch for the Sheet version; same as `main` at the v1.1 release. | No |
 | `PWA` | Starting point for the Progressive Web App rewrite (branched from v1.1 RC build 39) | No |
 
 ---
 
-## v1.1 RC, build 40 (not live yet)
+## v1.1, build 40 (live since 2026-11-30)
 
 ### Build 40
 - **Full backup keeps all project pictures.** The download now includes the pictures
